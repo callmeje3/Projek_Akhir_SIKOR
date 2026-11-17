@@ -18,6 +18,15 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     /**
+     * Nilai default atribut, menyesuaikan default kolom database
+     * agar atribut terisi meski tidak dikirim saat mass assignment.
+     */
+    protected $attributes = [
+        'role' => 'user',
+        'is_active' => true,
+    ];
+
+    /**
      * Cast atribut.
      */
     protected function casts(): array

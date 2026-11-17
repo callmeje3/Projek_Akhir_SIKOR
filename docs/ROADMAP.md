@@ -15,7 +15,7 @@
 | 7 | Financial Transactions | ⬜ Belum | 4–5 hari | Fase 6 |
 | 8 | Activity Management | ⬜ Belum | 2–3 hari | Fase 7 |
 | 9 | Dashboard & Reporting | ⬜ Belum | 3–4 hari | Fase 7–8 |
-| 10 | Testing & Refinement | ⬜ Belum | 3–4 hari | Fase 9 |
+| 10 | Testing & Refinement | 🔄 Berjalan (Anggota 1: 14/14 test lulus; sisa menunggu Fase 5/7/9) | 3–4 hari | Fase 9 |
 | 11 | Documentation & Presentation | ⬜ Belum | 2–3 hari | Fase 10 |
 | 12 | Deployment (opsional) | ⬜ Belum | 1–2 hari | Fase 11 |
 
@@ -65,3 +65,4 @@ Sumber detail: docs/TASK-TRACKING.md seksi 4. Ringkasan: kriteria #1–#7 sudah 
 | 2026-11-17 | 1–2 | PRD, ERD, rancangan DB, konsep UIUX, checklist penilaian |
 | 2026-11-17 | 3 | Laravel 13.17 + Tailwind 4 + repo GitHub (main/develop) |
 | 2026-11-17 | 4 | 8 migration + 8 model + 8 factory + 3 seeder, saldo demo Rp 47 juta |
+| 2026-11-17 | 10 (Anggota 1) | BalanceService + 3 test suite, 14/14 lulus, security & performance review |

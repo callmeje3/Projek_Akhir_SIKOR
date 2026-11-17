@@ -20,14 +20,19 @@
 - [x] app/Services/TransactionNumberService.php (format TRX-IN-20261117-0001)
 - [x] Verifikasi: `php artisan migrate:fresh --seed` sukses, saldo Rp 47.035.117, test 2/2 pass
 
-## Fase 10 — Testing & Refinement ⬜ (bobot kriteria: keamanan & kualitas)
-- [ ] Setup konfigurasi test suite (lihat docs/TESTING.md)
-- [ ] Bantu Anggota 2 menulis test authentication (T-A01–T-A08)
-- [ ] Test saldo & pembatalan transaksi bersama Anggota 3 (T-T08)
-- [ ] Security review: mass assignment (attribute Fillable), validasi upload file, session config
-- [ ] Performance review: index tabel transactions, query agregat laporan
-- [ ] Regresi penuh: `php artisan test` semua lulus sebelum fase 11
-- **Branch:** `test/integration-review` (kerja sama semua anggota)
+## Fase 10 — Testing & Refinement 🔄 (berjalan — 2026-11-17)
+- [x] Setup konfigurasi test suite (phpunit sqlite :memory:, TestCase Laravel)
+- [x] `app/Services/BalanceService.php` — service saldo agregat (dipakai Anggota 3 & 4)
+- [x] Test saldo & pembatalan level database (BalanceServiceTest, T-T08) — 4 skenario lulus
+- [x] Test nomor transaksi unik berurutan (TransactionNumberServiceTest) — 4 skenario lulus
+- [x] Security review mass assignment: kolom rahasia tidak ter-serialize, password ter-hashing, role default `user` (MassAssignmentTest — 4 skenario lulus)
+- [x] Security review session: driver database, http_only true, same_site lax — AMAN
+- [x] Performance review: verifikasi 9 index tabel transactions via SHOW INDEX — LENGKAP
+- [x] Regresi penuh: `php artisan test` → **14/14 lulus** (2026-11-17)
+- [ ] Bantu Anggota 2 menulis test authentication (T-A01–T-A08) — **menunggu Fase 5**
+- [ ] Test pembatalan transaksi end-to-end bersama Anggota 3 — **menunggu Fase 7**
+- [ ] Regresi final sebelum Fase 11 — **menunggu Fase 9 selesai**
+- **Branch:** kerja langsung di `main` (repo masih seorang; pindah ke feature branch saat tim mulai aktif)
 - **Bukti uji:** hasil `php artisan test` dicatat di docs/TESTING.md seksi "Hasil Pengujian"
 
 ## File Tanggung Jawab (kunci — koordinasi dulu kalau mau diubah)

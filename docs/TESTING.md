@@ -79,4 +79,11 @@ vendor\bin\phpunit
 
 | Tanggal | ID Skenario | Hasil | Catatan |
 |---|---|---|---|
-| | | | |
+| 2026-11-17 | T-T08 (saldo) | ✅ LULUS | BalanceServiceTest: 4 test (active-only, filter periode, DB kosong, cocok query manual) |
+| 2026-11-17 | Nomor transaksi | ✅ LULUS | TransactionNumberServiceTest: 4 test (format IN/EX, urutan harian, counter terpisah) |
+| 2026-11-17 | Security mass assignment | ✅ LULUS | MassAssignmentTest: 4 test (password/remember_token hidden, role default, hashing bcrypt) |
+| 2026-11-17 | Security session | ✅ REVIEW OK | driver database, http_only=true, same_site=lax — aman untuk lokal/bootcamp |
+| 2026-11-17 | Performance index | ✅ REVIEW OK | SHOW INDEX transactions: 9 index terpasang (PK, unique nomor, 4 FK, type+date, date, status) |
+| 2026-11-17 | Regresi penuh | ✅ LULUS | `php artisan test` → 14 tests, 28 assertions, 0 failure |
+
+**Status sementara (Anggota 1, Fase 10 berjalan):** test yang menunggu fase lain — T-A01–T-A08 (Fase 5 auth), T-T01–T-T09 end-to-end (Fase 7), T-M/T-K/T-G/T-L (Fase 6–9).

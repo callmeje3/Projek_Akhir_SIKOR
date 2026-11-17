@@ -66,3 +66,20 @@
 | Progres (%) | Fase 4: 100% |
 | Rencana Berikutnya | FASE 5: authentication (login, logout, middleware role) |
 | Link Commit/PR | commit `feat: database development fase 4` |
+
+---
+
+## 2026-11-17 (Fase 10 — Anggota 1)
+
+| Field | Isi |
+|---|---|
+| Tanggal | 2026-11-17 |
+| Nama Anggota | Pije (Anggota 1) |
+| Modul | Testing & Refinement |
+| Pekerjaan | Setup test suite, buat BalanceService (saldo agregat + filter periode), test saldo/pembatalan T-T08, test nomor transaksi, security review mass assignment + session, performance review index |
+| Hasil | 3 file test baru (12 skenario) — `php artisan test` 14/14 lulus; 9 index terverifikasi; session aman; 1 perbaikan: default atribut role/is_active di model User |
+| Kendala | Test awal gagal: Eloquent tidak membaca default kolom DB saat create() tanpa atribut (role null) |
+| Solusi | Tambah `$attributes` default di model User menyesuaikan default kolom database |
+| Progres (%) | Fase 10: 60% (sisa menunggu Fase 5, 7, 9) |
+| Rencana Berikutnya | Koordinasi Anggota 2 untuk Fase 5; test auth T-A01–T-A08 setelah login jadi |
+| Link Commit/PR | commit `test: fase 10 - test suite, balance service, security review` |
