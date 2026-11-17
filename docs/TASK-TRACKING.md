@@ -1,5 +1,6 @@
 # TASK-TRACKING.md — Roadmap, Pembagian Tugas, Checklist Penilaian
 
+> Detail pembagian per anggota: **docs/TASKS-MEMBER.md** · Roadmap lengkap: **docs/ROADMAP.md**
 > Pantau juga di GitHub Projects: Backlog → Ready → In Progress → Review → Done.
 
 ## 1. Roadmap Pengembangan (12 Fase)
