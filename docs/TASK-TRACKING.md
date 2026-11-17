@@ -8,7 +8,7 @@
 |---|---|---|---|
 | 1 | Requirement Analysis | PRD, fitur, role, aturan bisnis | ✅ Selesai (docs/PRD.md) |
 | 2 | System Design | ERD, database, UIUX, struktur folder | ✅ Selesai (docs/ERD.md, DATABASE.md, DESIGN.md) |
-| 3 | Project Setup | Laravel, XAMPP, MySQL, Tailwind, Vite, repo GitHub | ⬜ Belum |
+| 3 | Project Setup | Laravel, XAMPP, MySQL, Tailwind, Vite, repo GitHub | ✅ Selesai 2026-11-17 |
 | 4 | Database Development | Migration, model, relasi, factory, seeder | ⬜ Belum |
 | 5 | Authentication | Login, logout, middleware, role | ⬜ Belum |
 | 6 | Master Data | Anggota, kategori, manajemen pengguna | ⬜ Belum |
@@ -44,7 +44,7 @@
 
 | # | Kriteria | Bobot | Bukti Implementasi | Status |
 |---|---|---|---|---|
-| 1 | Laravel versi ≥ 11 | 5 | `composer.json` → v13 | ⬜ |
+| 1 | Laravel versi ≥ 11 | 5 | `composer.json` → laravel/framework ^13.17, PHP 8.5.12 | ✅ |
 | 2 | Routing & Controller rapi | 10 | routes/web.php, controllers per modul | ⬜ |
 | 3 | Blade templating | 10 | layout, components, @extends | ⬜ |
 | 4 | Database migration | 10 | database/migrations/* | ⬜ |

@@ -32,3 +32,20 @@
 | Progres (%) | Fase 1–2: 100% |
 | Rencana Berikutnya | FASE 3: setup project Laravel + GitHub repo |
 | Link Commit/PR | |
+
+---
+
+## 2026-11-17 (FASE 3)
+
+| Field | Isi |
+|---|---|
+| Tanggal | 2026-11-17 |
+| Nama Anggota | Pije |
+| Modul | Project Setup |
+| Pekerjaan | Install Laravel 13.17 (PHP 8.5.12), konfigurasi .env MySQL/locale id, buat DB `sikor`, migrate bawaan, npm install + build Vite/Tailwind 4, git init, buat repo GitHub private + branch main & develop |
+| Hasil | Aplikasi serve HTTP 200 di localhost:8000; repo: github.com/callmeje3/SIKOR-Sistem-Informasi-Kas-Organisasi |
+| Kendala | Service MySQL XAMPP awalnya belum jalan (dimulai via mysql_start.bat); DBMS terpasang = MariaDB 10.11 (kompatibel driver mysql Laravel) |
+| Solusi | — |
+| Progres (%) | Fase 3: 100% |
+| Rencana Berikutnya | FASE 4: migration 8 tabel + model + relasi + factory + seeder |
+| Link Commit/PR | commit `chore: setup project laravel 13 + tailwind 4 + struktur docs` |
