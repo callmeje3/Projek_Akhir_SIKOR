@@ -9,7 +9,7 @@
 ## Fase 3 — Project Setup ✅ (selesai 2026-11-17)
 - [x] Install Laravel 13 + PHP 8.5 + Tailwind 4 + Vite
 - [x] Konfigurasi .env MySQL (`sikor`), locale id, timezone Asia/Jakarta
-- [x] Repo GitHub `SIKOR-Sistem-Informasi-Kas-Organisasi` + branch main/develop
+- [x] Repo GitHub `Projek_Akhir_SIKOR` + branch main/develop
 - [x] Verifikasi: `php artisan serve` HTTP 200, `npm run build` sukses
 
 ## Fase 4 — Database Development ✅ (selesai 2026-11-17)

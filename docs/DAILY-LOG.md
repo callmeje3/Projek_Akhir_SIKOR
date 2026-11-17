@@ -43,7 +43,7 @@
 | Nama Anggota | Pije |
 | Modul | Project Setup |
 | Pekerjaan | Install Laravel 13.17 (PHP 8.5.12), konfigurasi .env MySQL/locale id, buat DB `sikor`, migrate bawaan, npm install + build Vite/Tailwind 4, git init, buat repo GitHub private + branch main & develop |
-| Hasil | Aplikasi serve HTTP 200 di localhost:8000; repo: github.com/callmeje3/SIKOR-Sistem-Informasi-Kas-Organisasi |
+| Hasil | Aplikasi serve HTTP 200 di localhost:8000; repo: github.com/callmeje3/Projek_Akhir_SIKOR (rename dari SIKOR-Sistem-Informasi-Kas-Organisasi) |
 | Kendala | Service MySQL XAMPP awalnya belum jalan (dimulai via mysql_start.bat); DBMS terpasang = MariaDB 10.11 (kompatibel driver mysql Laravel) |
 | Solusi | — |
 | Progres (%) | Fase 3: 100% |
