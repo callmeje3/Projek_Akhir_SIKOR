@@ -9,7 +9,7 @@
 | 1 | Requirement Analysis | PRD, fitur, role, aturan bisnis | ✅ Selesai (docs/PRD.md) |
 | 2 | System Design | ERD, database, UIUX, struktur folder | ✅ Selesai (docs/ERD.md, DATABASE.md, DESIGN.md) |
 | 3 | Project Setup | Laravel, XAMPP, MySQL, Tailwind, Vite, repo GitHub | ✅ Selesai 2026-11-17 |
-| 4 | Database Development | Migration, model, relasi, factory, seeder | ⬜ Belum |
+| 4 | Database Development | Migration, model, relasi, factory, seeder | ✅ Selesai 2026-11-17 |
 | 5 | Authentication | Login, logout, middleware, role | ⬜ Belum |
 | 6 | Master Data | Anggota, kategori, manajemen pengguna | ⬜ Belum |
 | 7 | Financial Transactions | Pemasukan, pengeluaran, saldo, bukti | ⬜ Belum |
@@ -47,10 +47,10 @@
 | 1 | Laravel versi ≥ 11 | 5 | `composer.json` → laravel/framework ^13.17, PHP 8.5.12 | ✅ |
 | 2 | Routing & Controller rapi | 10 | routes/web.php, controllers per modul | ⬜ |
 | 3 | Blade templating | 10 | layout, components, @extends | ⬜ |
-| 4 | Database migration | 10 | database/migrations/* | ⬜ |
-| 5 | Minimal 4 tabel | 10 | 8 tabel (lihat DATABASE.md) | ⬜ |
-| 6 | Factory & Seeder | 10 | database/factories/*, seeders/* | ⬜ |
-| 7 | Model & Eloquent ORM | 10 | app/Models/*, relasi | ⬜ |
+| 4 | Database migration | 10 | database/migrations/* (8 migration) | ✅ |
+| 5 | Minimal 4 tabel | 10 | 8 tabel di DB `sikor` (verifikasi query 2026-11-17) | ✅ |
+| 6 | Factory & Seeder | 10 | 8 factory + UsersSeeder/CategoriesSeeder/DemoSeeder (migrate:fresh --seed OK) | ✅ |
+| 7 | Model & Eloquent ORM | 10 | 8 model + relasi hasMany/belongsTo (app/Models/*) | ✅ |
 | 8 | CRUD | 15 | anggota, kategori, transaksi, kegiatan, pengguna | ⬜ |
 | 9 | Form handling & validasi | 10 | app/Http/Requests/* | ⬜ |
 | 10 | Auth + middleware, 2 jenis akun | 10 | role admin/user | ⬜ |
