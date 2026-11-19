@@ -83,7 +83,7 @@ Kebutuhan awal dari README sudah baik. Daftar berikut adalah hal yang belum eksp
 
 ## 7. Kriteria Penerimaan (Acceptance Criteria)
 
-- [x] Direncanakan — baris di bawah di-*check* saat sudah diimplementasi & diuji (lihat TASK-TRACKING.md)
+- [x] Direncanakan — baris di bawah di-*check* saat sudah diimplementasi & diuji (lihat ROADMAP.md bagian Checklist Kriteria Penilaian)
 - Login admin & bendahara berhasil; akses halaman terproteksi oleh middleware.
 - CRUD penuh: anggota, kategori, pemasukan, pengeluaran, kegiatan, pengguna.
 - Saldo tidak pernah negatif; pembatalan transaksi mengembalikan saldo dengan benar.
