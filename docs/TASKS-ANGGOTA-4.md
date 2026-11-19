@@ -1,6 +1,6 @@
 # Tugas Anggota 4 — Frontend & Reporting
 
-> Update status checklist ini setiap selesai satu tugas. Referensi umum: docs/TASKS-MEMBER.md, docs/ROADMAP.md, docs/DESIGN.md (acuan utama UI), docs/TESTING.md.
+> Update status checklist ini setiap selesai satu tugas. Referensi umum: docs/TEAM.md, docs/ROADMAP.md, docs/DESIGN.md (acuan utama UI), docs/TESTING.md.
 > Mulai setelah Fase 5–7 (auth + master data + transaksi) selesai; layout Blade bisa disiapkan paralel sejak Fase 5.
 
 ## Ringkasan Peran
@@ -50,7 +50,7 @@
 - [ ] README.md final: nama, deskripsi, tujuan, teknologi, fitur, instalasi, konfigurasi DB, cara menjalankan, akun demo, struktur tim, screenshot
 - [ ] Screenshot tiap modul → `docs/screenshots/` (login, dashboard, transaksi, laporan, kegiatan, anggota)
 - [ ] Skrip demo 5 menit untuk presentasi
-- [ ] Checklist kriteria penilaian final di docs/TASK-TRACKING.md
+- [ ] Checklist kriteria penilaian final di docs/ROADMAP.md (Checklist Kriteria Penilaian)
 - **Branch:** `docs/readme-and-screenshots`
 
 **File tanggung jawab:**
@@ -65,4 +65,4 @@ File yang dipegang anggota lain (jangan diubah tanpa koordinasi): controller tra
 - Branch dari `develop`: `git checkout -b feature/ui-components`
 - Commit prefix: `feat:`, `style:`, `docs:`
 - PR ke `develop` → review Anggota 3 → merge
-- Update docs/DAILY-LOG.md setiap sesi kerja
+- Update docs/ROADMAP.md (status fase + Riwayat Progres) setiap sesi kerja

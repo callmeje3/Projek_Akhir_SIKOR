@@ -1,6 +1,6 @@
 # Tugas Anggota 3 — Financial Transaction
 
-> Update status checklist ini setiap selesai satu tugas. Referensi umum: docs/TASKS-MEMBER.md, docs/ROADMAP.md, docs/DATABASE.md, docs/PRD.md (aturan bisnis no.1–11), docs/TESTING.md.
+> Update status checklist ini setiap selesai satu tugas. Referensi umum: docs/TEAM.md, docs/ROADMAP.md, docs/DATABASE.md, docs/PRD.md (aturan bisnis no.1–11), docs/TESTING.md.
 > Mulai setelah Fase 5 (auth) dan Fase 6 (kategori) selesai.
 
 ## Ringkasan Peran
@@ -64,4 +64,4 @@ File yang dipegang anggota lain (jangan diubah tanpa koordinasi): `app/Services/
 - Branch dari `develop`: `git checkout -b feature/transaction-management`
 - Commit prefix: `feat:`, `test:`, `fix:`
 - PR ke `develop` → review Anggota 2 → merge
-- Update docs/DAILY-LOG.md setiap sesi kerja
+- Update docs/ROADMAP.md (status fase + Riwayat Progres) setiap sesi kerja

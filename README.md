@@ -1,58 +1,119 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SIKOR — Sistem Informasi Kas Organisasi Mahasiswa
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web untuk mengelola kas organisasi mahasiswa secara digital, transparan, dan akurat: pemasukan, pengeluaran, saldo, laporan keuangan, anggota, serta dokumentasi kegiatan.
 
-## About Laravel
+Proyek akhir bootcamp GCI — Laravel 13, Blade, Tailwind CSS 4, MySQL.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Autentikasi dengan dua role: **Admin** dan **Bendahara** (nilai DB: `admin` / `user`), termasuk middleware role dan proteksi akun nonaktif.
+- Manajemen anggota: CRUD, cari, filter status, pagination; anggota bertransaksi hanya dinonaktifkan, tidak dihapus.
+- Manajemen kategori pemasukan/pengeluaran dengan proteksi hapus jika sudah dipakai.
+- Pemasukan & pengeluaran: CRUD, upload bukti, filter, nomor transaksi otomatis, pembatalan via status `cancelled` (bukan hapus).
+- Perhitungan saldo agregat dari transaksi aktif — tidak disimpan sebagai kolom, pengeluaran tidak boleh membuat saldo negatif.
+- Dokumentasi kegiatan: CRUD kegiatan, upload foto/dokumen, relasi ke transaksi.
+- Dashboard: statistik, grafik pemasukan vs pengeluaran (Chart.js), riwayat transaksi terbaru.
+- Laporan keuangan: filter periode/kategori, cetak, export PDF dan Excel.
+- Manajemen pengguna (admin) dan activity log.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Aturan bisnis lengkap ada di [docs/PRD.md](docs/PRD.md).
 
-## Learning Laravel
+## Teknologi
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+| Komponen | Versi / Keterangan |
+|---|---|
+| PHP | ≥ 8.3 (dikembangkan di 8.5) |
+| Framework | Laravel 13 |
+| Frontend | Blade, Tailwind CSS 4, Vite, Chart.js |
+| Database | MySQL / MariaDB (XAMPP) |
+| Testing | PHPUnit |
+| Export | `barryvdh/laravel-dompdf`, `maatwebsite/excel` (Fase 9) |
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Persyaratan
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- PHP 8.3+ dan Composer
+- Node.js + npm
+- Git
+- MySQL (XAMPP) — buat database `sikor`
 
-## Agentic Development
+## Instalasi & Menjalankan
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+```powershell
+git clone https://github.com/callmeje3/Projek_Akhir_SIKOR.git
+cd Projek_Akhir_SIKOR
 
-```bash
-composer require laravel/boost --dev
+composer install
+npm install
 
-php artisan boost:install
+copy .env.example .env
+php artisan key:generate
+
+# Sesuaikan .env:
+# DB_CONNECTION=mysql
+# DB_DATABASE=sikor
+# DB_USERNAME=root
+# DB_PASSWORD=
+
+php artisan migrate --seed
+npm run build
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buka http://localhost:8000.
 
-## Contributing
+### Akun Demo
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@sikor.test` | `admin123` |
+| Bendahara | `bendahara@sikor.test` | `bendahara123` |
 
-## Code of Conduct
+### Perintah Berguna
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```powershell
+php artisan migrate:fresh --seed   # reset data + isi data demo
+php artisan test                   # jalankan test suite
+npm run dev                        # Vite dev server (saat mengembangkan UI)
+```
 
-## Security Vulnerabilities
+## Struktur Proyek
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```
+app/
+├── Http/Controllers/      # controller per modul
+├── Http/Requests/         # validasi Form Request
+├── Http/Middleware/       # middleware role
+├── Models/                # 8 model Eloquent + relasi
+└── Services/              # BalanceService, TransactionNumberService
+database/
+├── migrations/            # 8 migration
+├── factories/             # 8 factory
+└── seeders/               # UsersSeeder, CategoriesSeeder, DemoSeeder
+resources/views/           # Blade: layouts, components, halaman per modul
+routes/web.php             # seluruh route web
+docs/                      # dokumentasi proyek
+```
 
-## License
+## Dokumentasi
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Dokumen | Isi |
+|---|---|
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Status 12 fase, milestone, checklist penilaian, rencana route, riwayat progres |
+| [docs/PRD.md](docs/PRD.md) | Kebutuhan produk, role, aturan bisnis, acceptance criteria |
+| [docs/DATABASE.md](docs/DATABASE.md) | ERD, struktur tabel, relasi, seeder |
+| [docs/DESIGN.md](docs/DESIGN.md) | Design tokens, layout, komponen Blade, checklist UI |
+| [docs/TESTING.md](docs/TESTING.md) | Skenario uji (T-A01 dst) dan hasil pengujian |
+| [docs/TEAM.md](docs/TEAM.md) | Onboarding, alur git, pembagian tugas tim |
+
+## Status Proyek
+
+Fase 1–4 selesai (analisis, desain, setup, database); Fase 10 testing berjalan. Progres terkini selalu diperbarui di [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Tim
+
+| Anggota | Peran | Fase |
+|---|---|---|
+| Anggota 1 | Backend & Database | 3, 4, 10 |
+| Anggota 2 | Auth & Master Data | 5, 6 |
+| Anggota 3 | Financial Transaction | 7 |
+| Anggota 4 | Frontend & Reporting | 8, 9, 11 |

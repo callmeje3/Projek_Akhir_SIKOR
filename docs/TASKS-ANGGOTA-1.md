@@ -1,6 +1,6 @@
 # Tugas Anggota 1 — Backend & Database
 
-> Update status checklist ini setiap selesai satu tugas. Referensi umum: docs/TASKS-MEMBER.md, docs/ROADMAP.md, docs/DATABASE.md, docs/TESTING.md, docs/TASK-TRACKING.md.
+> Update status checklist ini setiap selesai satu tugas. Referensi umum: docs/TEAM.md, docs/ROADMAP.md, docs/DATABASE.md, docs/TESTING.md.
 
 ## Ringkasan Peran
 - Fase 3, 4 (✅ selesai) dan Fase 10 (⬜)
@@ -54,4 +54,4 @@ php artisan test
 ## Git
 - Commit prefix: `feat:`, `test:`, `fix:` sesuai jenis kerja
 - Setiap selesai satu tugas besar: push branch → PR ke `develop` → review Anggota 2
-- Update docs/DAILY-LOG.md (tanggal, pekerjaan, %, link commit)
+- Update docs/ROADMAP.md bagian Riwayat Progres (tanggal, pekerjaan, hasil, commit)

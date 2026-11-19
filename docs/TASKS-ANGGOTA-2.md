@@ -1,6 +1,6 @@
 # Tugas Anggota 2 — Authentication & Master Data
 
-> Update status checklist ini setiap selesai satu tugas. Referensi umum: docs/TASKS-MEMBER.md, docs/ROADMAP.md, docs/PRD.md (role & aturan), docs/TESTING.md, docs/API-DOCUMENTATION.md.
+> Update status checklist ini setiap selesai satu tugas. Referensi umum: docs/TEAM.md, docs/ROADMAP.md (termasuk Rencana Route), docs/PRD.md (role & aturan), docs/TESTING.md.
 
 ## Ringkasan Peran
 - Fase 5 (Authentication) dan Fase 6 (Master Data) — keduanya belum mulai
@@ -39,7 +39,7 @@
 - [ ] T-A08 logout → session hilang
 
 **Branch:** `feature/authentication` (buat dari `develop`)
-**Bukti uji:** skenario T-A01–T-A08 lulus + link commit di docs/DAILY-LOG.md
+**Bukti uji:** skenario T-A01–T-A08 lulus + link commit di docs/ROADMAP.md (Riwayat Progres)
 
 ## Fase 6 — Master Data ⬜ (setelah Fase 5 selesai)
 
@@ -79,4 +79,4 @@ resources/views/auth/*, members/*, categories/*, users/*
 - Commit prefix: `feat:`, `test:`, `fix:`
 - PR ke `develop` → review Anggota 1 → merge
 - File rawan konflik (koordinasi dulu): `routes/web.php`, `bootstrap/app.php`, layout Blade
-- Update docs/DAILY-LOG.md setiap sesi kerja
+- Update docs/ROADMAP.md (status fase + Riwayat Progres) setiap sesi kerja
