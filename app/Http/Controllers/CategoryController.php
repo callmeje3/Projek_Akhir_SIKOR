@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreCategoryRequest;
+use App\Http\Requests\UpdateCategoryRequest;
 use App\Models\Category;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class CategoryController extends Controller
@@ -37,14 +38,9 @@ class CategoryController extends Controller
         return view('categories.form', ['category' => new Category]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(StoreCategoryRequest $request): RedirectResponse
     {
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:100', Rule::unique('categories')->where(fn ($query) => $query->where('type', $request->input('type')))],
-            'type' => ['required', Rule::in(['income', 'expense'])],
-            'description' => ['nullable', 'string'],
-            'is_active' => ['required', 'boolean'],
-        ]);
+        $data = $request->validated();
 
         $category = Category::query()->create($data);
         $this->recordActivity($request, 'created', 'category', "Kategori {$category->name} ditambahkan.");
@@ -59,14 +55,9 @@ class CategoryController extends Controller
         return view('categories.form', compact('category'));
     }
 
-    public function update(Request $request, Category $category): RedirectResponse
+    public function update(UpdateCategoryRequest $request, Category $category): RedirectResponse
     {
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:100', Rule::unique('categories')->where(fn ($query) => $query->where('type', $request->input('type')))->ignore($category->id)],
-            'type' => ['required', Rule::in(['income', 'expense'])],
-            'description' => ['nullable', 'string'],
-            'is_active' => ['required', 'boolean'],
-        ]);
+        $data = $request->validated();
 
         if ($category->transactions()->exists() && $data['type'] !== $category->type) {
             return back()->withErrors(['type' => 'Jenis kategori tidak dapat diubah setelah dipakai transaksi.'])->withInput();

@@ -8,8 +8,8 @@
 ### Authentication (Anggota 2)
 | ID | Skenario | Harapan |
 |---|---|---|
-| T-A01 | Login email+password benar (admin) | Redirect ke daftar anggota sementara (dashboard belum tersedia), session aktif |
-| T-A02 | Login benar (bendahara/user) | Redirect ke daftar anggota sementara |
+| T-A01 | Login email+password benar (admin) | Redirect ke `/dashboard`, session aktif (dashboard sementara redirect ke daftar anggota) |
+| T-A02 | Login benar (bendahara/user) | Redirect ke `/dashboard` (sementara redirect ke daftar anggota) |
 | T-A03 | Password salah | Kembali ke login + error "kredensial salah" |
 | T-A04 | Email tidak terdaftar | Login ditolak dengan pesan umum tanpa mengungkap status akun |
 | T-A05 | Akun `is_active = false` | Ditolak dengan pesan akun nonaktif |
@@ -94,6 +94,8 @@ vendor\bin\phpunit
 | 2026-11-17 | Security session | ✅ REVIEW OK | driver database, http_only=true, same_site=lax — aman untuk lokal/bootcamp |
 | 2026-11-17 | Performance index | ✅ REVIEW OK | SHOW INDEX transactions: 9 index terpasang (PK, unique nomor, 4 FK, type+date, date, status) |
 | 2026-11-17 | Regresi penuh | ✅ LULUS | `php artisan test` → 14 tests, 28 assertions, 0 failure |
-| 2026-11-23 | Pemeriksaan integrasi awal | ✅ LULUS | `php -l` pada PHP yang diubah, `php artisan route:list` (23 route), `php artisan view:cache`, Pint, dan `git diff --check`; PHPUnit tidak dijalankan |
+| 2026-11-23 | Test fitur fase 5–6 | ✅ LULUS | 31 tests, 112 assertions: auth, anggota, kategori, pengguna, activity log, halaman error |
+| 2026-11-23 | Regresi penuh | ✅ LULUS | `php artisan test`: 45 tests, 141 assertions, 0 failure |
+| 2026-11-23 | Pemeriksaan kualitas | ✅ LULUS | Pint, `php artisan view:cache`, `php artisan route:list` (25 route), dan `git diff --check` |
 
-**Status sementara:** implementasi awal Fase 5–6 tersedia, tetapi skenario T-A01–T-A08, T-M01–T-M05, T-K01–T-K04, dan T-U01–T-U05 belum dijalankan. T-T01–T-T09 end-to-end dan T-G/T-L tetap menunggu modul Anggota 3–4.
+**Status:** skenario auth/master data telah diuji dan lulus. T-T01–T-T09 menunggu implementasi Anggota 3; T-G/T-L menunggu modul Anggota 4. Regresi 45 test mencakup test foundation sebelumnya serta fitur fase 5–6.

@@ -1,6 +1,6 @@
 # ROADMAP.md — Progres & Rencana Pengembangan SIKOR
 
-> File ini adalah **satu-satunya pusat progres proyek**. Status per 2026-11-23: Fase 1–4 selesai, Fase 5–6 dalam implementasi awal, dan Fase 10 berjalan; pengujian Fase 5–6 belum dilakukan.
+> File ini adalah **satu-satunya pusat progres proyek**. Status per 2026-11-23: Fase 1–6 selesai dan teruji; Fase 7 siap dimulai oleh Anggota 3. Fase 10 berjalan dengan regresi 45/45 test lulus.
 > Panduan tim & git: [TEAM.md](TEAM.md) · Aturan bisnis: [PRD.md](PRD.md) · Struktur DB: [DATABASE.md](DATABASE.md).
 
 ## 1. Peta 12 Fase
@@ -11,12 +11,12 @@
 | 2 | System Design | ERD, database, UIUX, struktur folder | ✅ Selesai (DATABASE.md, DESIGN.md) | — | Fase 1 |
 | 3 | Project Setup | Laravel, XAMPP, MySQL, Tailwind, Vite, repo GitHub | ✅ Selesai 2026-11-17 | — | Fase 2 |
 | 4 | Database Development | Migration, model, relasi, factory, seeder | ✅ Selesai 2026-11-17 | — | Fase 3 |
-| 5 | Authentication | Login, logout, middleware, role, activity log auth | 🔄 Implementasi awal; test pending | 2–3 hari | Fase 4 |
-| 6 | Master Data | Anggota, kategori, manajemen pengguna | 🔄 Implementasi awal; test pending | 3–4 hari | Fase 5 |
-| 7 | Financial Transactions | Pemasukan, pengeluaran, saldo, bukti, pembatalan | ⬜ Belum | 4–5 hari | Fase 6 |
+| 5 | Authentication | Login, logout, middleware, role, activity log auth | ✅ Selesai 2026-11-23; skenario auth lulus | 2–3 hari | Fase 4 |
+| 6 | Master Data | Anggota, kategori, manajemen pengguna | ✅ Selesai 2026-11-23; skenario master data lulus | 3–4 hari | Fase 5 |
+| 7 | Financial Transactions | Pemasukan, pengeluaran, saldo, bukti, pembatalan | ⬜ Belum dimulai; prasyarat siap | 4–5 hari | Fase 6 |
 | 8 | Activity Management | Kegiatan, dokumentasi, relasi transaksi | ⬜ Belum | 2–3 hari | Fase 7 |
 | 9 | Dashboard & Reporting | Statistik, grafik, laporan, export | ⬜ Belum | 3–4 hari | Fase 7–8 |
-| 10 | Testing & Refinement | PHPUnit, security review, performance review, UI polish | 🔄 Berjalan — baseline 14/14 (2026-11-17); regresi auth/master data belum dijalankan | 3–4 hari | Fase 9 |
+| 10 | Testing & Refinement | PHPUnit, security review, performance review, UI polish | 🔄 Berjalan — regresi saat ini 45/45 test lulus (2026-11-23); pengujian end-to-end fase 7–9 menunggu modul | 3–4 hari | Fase 9 |
 | 11 | Documentation & Presentation | README, screenshot, demo, presentasi | ⬜ Belum | 2–3 hari | Fase 10 |
 | 12 | Deployment (opsional) | Hosting online (bobot 0) | ⬜ Belum | 1–2 hari | Fase 11 |
 
@@ -25,7 +25,7 @@
 | Milestone | Isi | Target |
 |---|---|---|
 | **M1 — Foundation** | Laravel terpasang, 8 tabel + seeder siap (Fase 3–4) | ✅ Tercapai |
-| **M2 — Akses & Master** | Login 2 role, CRUD anggota/kategori/pengguna (Fase 5–6) | Implementasi awal tersedia; menunggu pengujian |
+| **M2 — Akses & Master** | Login 2 role, CRUD anggota/kategori/pengguna (Fase 5–6) | ✅ Tercapai 2026-11-23; 31 test modul lulus |
 | **M3 — Inti Keuangan** | CRUD pemasukan/pengeluaran, saldo, bukti, cancel (Fase 7) | Setelah Fase 7 |
 | **M4 — Fitur Lengkap** | Kegiatan, dashboard, grafik, laporan + export (Fase 8–9) | Setelah Fase 9 |
 | **M5 — Siap Demo** | Test suite, UI polish, README + screenshot (Fase 10–11) | Sebelum presentasi |
@@ -76,7 +76,7 @@ Ringkasan: kriteria #1–#7 sudah terpenuhi (40 poin); #2–#3 diperteguh di Fas
 ### Fase 5 — Authentication
 | Method | URI | Nama | Middleware | Keterangan |
 |---|---|---|---|---|
-| GET | / | — | — | Redirect guest ke login; pengguna login ke daftar anggota sementara |
+| GET | / | — | — | Redirect guest ke login; pengguna login ke dashboard |
 | GET | /login | login | guest | Halaman login |
 | POST | /login | login.store | guest | Proses login |
 | POST | /logout | logout | auth, role:admin,user | Proses logout |
@@ -84,7 +84,7 @@ Ringkasan: kriteria #1–#7 sudah terpenuhi (40 poin); #2–#3 diperteguh di Fas
 ### Fase 5–7 — Halaman terproteksi (middleware: auth)
 | Method | URI | Nama | Keterangan |
 |---|---|---|---|
-| GET | /dashboard | dashboard | Statistik + grafik |
+| GET | /dashboard | dashboard | Placeholder terproteksi; saat ini redirect ke daftar anggota sampai Fase 9 |
 | GET | /members | members.index | daftar + search/filter/pagination |
 | GET/POST | /members/create, /members | members.create/store | tambah |
 | GET | /members/{id}, /members/{id}/edit | members.show/edit | detail & form edit |
@@ -109,10 +109,9 @@ Ringkasan: kriteria #1–#7 sudah terpenuhi (40 poin); #2–#3 diperteguh di Fas
 | Method | URI | Nama | Keterangan |
 |---|---|---|---|
 | GET/POST/PUT/PATCH/DELETE | /users* | users.* | CRUD akun; halaman show tidak tersedia; destroy menonaktifkan akun |
-| GET | /activity-logs | activity-logs.index | log aktivitas |
+| GET | /activity-logs | activity-logs.index | log aktivitas (sudah tersedia; admin saja) |
 
-Catatan: semua mutasi (POST/PUT/DELETE) memakai CSRF token (`@csrf`). Validasi Fase 5–6 saat ini masih inline di controller; Form Request belum dibuat.
-Route dashboard, transaksi, kegiatan, laporan, dan activity log masih berupa rencana dan belum terdaftar di `routes/web.php`.
+Catatan: semua mutasi (POST/PUT/DELETE) memakai CSRF token (`@csrf`). Validasi auth/master data memakai Form Request. Route `/dashboard` adalah placeholder yang mengarah ke daftar anggota; statistik/grafik menunggu Fase 9. Transaksi dan kegiatan/laporan masih berupa rencana dan belum diimplementasikan. Activity log admin sudah tersedia.
 
 ## 6. Fase 12 — Checklist Deployment (Opsional)
 
@@ -144,4 +143,4 @@ Route dashboard, transaksi, kegiatan, laporan, dan activity log masih berupa ren
 | 2026-11-17 | Pije | 3 | Install Laravel 13.17 (PHP 8.5.12), konfigurasi .env MySQL/locale id, buat DB `sikor`, migrate, npm install + build Vite/Tailwind 4, git init, repo GitHub private + branch main/develop | Aplikasi serve HTTP 200 di localhost:8000; repo github.com/callmeje3/Projek_Akhir_SIKOR | MySQL XAMPP awalnya belum jalan (dimulai via `mysql_start.bat`); DBMS terpasang MariaDB 10.11 (kompatibel driver mysql Laravel) | `chore: setup project laravel 13 + tailwind 4 + struktur docs` |
 | 2026-11-17 | Pije | 4 | 8 migration (alter users + members, categories, activities, transactions, activity_documents, transaction_logs, activity_logs), 8 model + relasi, 8 factory, 3 seeder, `TransactionNumberService` | `migrate:fresh --seed` sukses: 2 users, 10 members, 9 categories, 60 transactions (56 active / 4 cancelled), 3 activities, 5 documents, 64 transaction_logs, 7 activity_logs; saldo Rp 47.035.117; test suite 2/2 lulus | — | `feat: database development fase 4` |
 | 2026-11-17 | Pije (Anggota 1) | 10 (60%) | Setup test suite, buat `BalanceService`, test saldo/pembatalan T-T08, test nomor transaksi, security review mass assignment + session, performance review index | 3 file test baru (12 skenario) — `php artisan test` 14/14 lulus; 9 index terverifikasi; session aman; perbaikan default atribut `role`/`is_active` di model User | Test awal gagal: Eloquent tidak membaca default kolom DB saat `create()` tanpa atribut (role null); solusi: tambah `$attributes` default di model User | `test: fase 10 - test suite, balance service, security review` |
-| 2026-11-23 | Tim | 5–6 (implementasi awal) | Integrasi berkas tugas akhir: autentikasi, middleware role, CRUD anggota/kategori/pengguna, halaman Blade, dan activity log | PHP lint, route list (23 route), kompilasi Blade, Pint, dan `git diff --check` lulus; skenario PHPUnit auth/master data belum dijalankan | Kode arsip disesuaikan dengan skema SIKOR; validasi masih inline, Form Request dan halaman error belum dibuat; dashboard belum tersedia sehingga login diarahkan ke daftar anggota | — |
+| 2026-11-23 | Tim | 5–6 selesai; 7 siap | Menyelesaikan Form Request auth/master data, halaman 403/404, activity log admin, dan dokumentasi; menambahkan 31 test fitur | Test modul 31/31 (112 assertions) dan regresi penuh 45/45 (141 assertions) lulus; Pint, `php artisan view:cache`, `php artisan route:list` (25 route), dan `git diff --check` lulus | Dashboard statistik belum dibuat; `/dashboard` sementara mengarah ke daftar anggota. Anggota 3 dapat mulai Fase 7 | — |

@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreMemberRequest;
+use App\Http\Requests\UpdateMemberRequest;
 use App\Models\Member;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class MemberController extends Controller
@@ -39,16 +40,9 @@ class MemberController extends Controller
         return view('members.form', ['member' => new Member]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(StoreMemberRequest $request): RedirectResponse
     {
-        $data = $request->validate([
-            'full_name' => ['required', 'string', 'max:150'],
-            'nim' => ['required', 'string', 'max:20', 'unique:members,nim'],
-            'phone' => ['nullable', 'string', 'max:20'],
-            'position' => ['required', 'string', 'max:50'],
-            'join_date' => ['required', 'date', 'before_or_equal:today'],
-            'status' => ['required', Rule::in(['active', 'inactive'])],
-        ]);
+        $data = $request->validated();
 
         $member = Member::query()->create($data);
         $this->recordActivity($request, 'created', 'member', "Anggota {$member->full_name} ditambahkan.");
@@ -70,16 +64,9 @@ class MemberController extends Controller
         return view('members.form', compact('member'));
     }
 
-    public function update(Request $request, Member $member): RedirectResponse
+    public function update(UpdateMemberRequest $request, Member $member): RedirectResponse
     {
-        $data = $request->validate([
-            'full_name' => ['required', 'string', 'max:150'],
-            'nim' => ['required', 'string', 'max:20', Rule::unique('members', 'nim')->ignore($member->id)],
-            'phone' => ['nullable', 'string', 'max:20'],
-            'position' => ['required', 'string', 'max:50'],
-            'join_date' => ['required', 'date', 'before_or_equal:today'],
-            'status' => ['required', Rule::in(['active', 'inactive'])],
-        ]);
+        $data = $request->validated();
 
         $member->update($data);
         $this->recordActivity($request, 'updated', 'member', "Data anggota {$member->full_name} diperbarui.");

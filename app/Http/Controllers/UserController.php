@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreUserRequest;
+use App\Http\Requests\UpdateUserRequest;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class UserController extends Controller
@@ -39,15 +40,9 @@ class UserController extends Controller
         return view('users.form', ['user' => new User]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(StoreUserRequest $request): RedirectResponse
     {
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
-            'role' => ['required', Rule::in(['admin', 'user'])],
-            'is_active' => ['required', 'boolean'],
-        ]);
+        $data = $request->validated();
 
         $user = User::query()->create(Arr::only($data, ['name', 'email', 'password', 'role', 'is_active']));
         $this->recordActivity($request, 'created', 'user', "Pengguna {$user->email} ditambahkan.");
@@ -60,15 +55,9 @@ class UserController extends Controller
         return view('users.form', compact('user'));
     }
 
-    public function update(Request $request, User $user): RedirectResponse
+    public function update(UpdateUserRequest $request, User $user): RedirectResponse
     {
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
-            'password' => ['nullable', 'string', 'min:8', 'confirmed'],
-            'role' => ['required', Rule::in(['admin', 'user'])],
-            'is_active' => ['required', 'boolean'],
-        ]);
+        $data = $request->validated();
 
         if (auth()->id() === $user->id && ($data['role'] !== 'admin' || ! (bool) $data['is_active'])) {
             return back()->withErrors(['role' => 'Akun admin tidak dapat menurunkan role atau menonaktifkan dirinya sendiri.'])->withInput($request->except(['password', 'password_confirmation']));

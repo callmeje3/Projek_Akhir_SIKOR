@@ -86,6 +86,7 @@
                     <a class="{{ request()->routeIs('categories.*') ? 'active' : '' }}" href="{{ route('categories.index') }}">Kategori</a>
                     @if (auth()->user()->isAdmin())
                         <a class="{{ request()->routeIs('users.*') ? 'active' : '' }}" href="{{ route('users.index') }}">Pengguna</a>
+                        <a class="{{ request()->routeIs('activity-logs.*') ? 'active' : '' }}" href="{{ route('activity-logs.index') }}">Log aktivitas</a>
                     @endif
                 </nav>
                 <div class="sidebar-foot">Sistem Informasi Kas Organisasi Mahasiswa</div>

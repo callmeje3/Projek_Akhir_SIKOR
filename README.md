@@ -13,9 +13,9 @@ Proyek akhir bootcamp GCI — Laravel 13, Blade, Tailwind CSS 4, MySQL.
 - CRUD anggota dengan pencarian, filter status, pagination, dan penonaktifan anggota yang sudah memiliki transaksi.
 - CRUD kategori pemasukan/pengeluaran dengan perlindungan penghapusan jika sudah dipakai transaksi.
 - Manajemen akun admin/bendahara: tambah, ubah role/status, reset password, dan nonaktifkan akun.
-- Activity log untuk login dan perubahan data auth/master.
+- Activity log untuk login dan perubahan data auth/master, dengan halaman riwayat khusus admin.
 
-Fitur-fitur di atas sudah terhubung ke route dan halaman Blade. Skenario PHPUnit untuk modul ini belum dijalankan; validasi saat ini masih berada di controller.
+Fitur-fitur di atas sudah terhubung ke route dan halaman Blade. Test untuk auth/master data lulus 31/31; validasi menggunakan Form Request. Route `/dashboard` sementara mengarahkan pengguna ke daftar anggota sampai dashboard statistik dibangun.
 
 ### Dalam pengembangan
 
@@ -86,8 +86,8 @@ npm run dev                        # Vite dev server (saat mengembangkan UI)
 
 ```
 app/
-├── Http/Controllers/      # controller per modul
-├── Http/Requests/         # Form Request (belum dibuat; validasi fase 5–6 masih inline)
+├── Http/Controllers/      # controller per modul, termasuk activity log
+├── Http/Requests/         # validasi auth dan master data
 ├── Http/Middleware/       # middleware role
 ├── Models/                # 8 model Eloquent + relasi
 └── Services/              # BalanceService, TransactionNumberService
@@ -95,7 +95,7 @@ database/
 ├── migrations/            # 8 migration
 ├── factories/             # 8 factory
 └── seeders/               # UsersSeeder, CategoriesSeeder, DemoSeeder
-resources/views/           # Blade: login, layout, anggota, kategori, pengguna
+resources/views/           # Blade: login, layout, anggota, kategori, pengguna, activity log, error
 routes/web.php             # seluruh route web
 docs/                      # dokumentasi proyek
 ```
@@ -113,7 +113,7 @@ docs/                      # dokumentasi proyek
 
 ## Status Proyek
 
-Per 2026-11-23, Fase 1–4 selesai; implementasi awal Fase 5–6 tersedia dan masih menunggu pengujian. Fase 10 tetap berjalan; regresi untuk modul auth/master data belum dilakukan. Progres terkini selalu diperbarui di [docs/ROADMAP.md](docs/ROADMAP.md).
+Per 2026-11-23, Fase 1–6 selesai dan teruji; Anggota 3 dapat mulai Fase 7. Fase 10 tetap berjalan: regresi penuh terakhir lulus 45/45 test (141 assertions). Progres terkini selalu diperbarui di [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Tim
 
