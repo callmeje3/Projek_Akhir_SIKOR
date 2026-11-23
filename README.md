@@ -6,15 +6,21 @@ Proyek akhir bootcamp GCI — Laravel 13, Blade, Tailwind CSS 4, MySQL.
 
 ## Fitur Utama
 
-- Autentikasi dengan dua role: **Admin** dan **Bendahara** (nilai DB: `admin` / `user`), termasuk middleware role dan proteksi akun nonaktif.
-- Manajemen anggota: CRUD, cari, filter status, pagination; anggota bertransaksi hanya dinonaktifkan, tidak dihapus.
-- Manajemen kategori pemasukan/pengeluaran dengan proteksi hapus jika sudah dipakai.
-- Pemasukan & pengeluaran: CRUD, upload bukti, filter, nomor transaksi otomatis, pembatalan via status `cancelled` (bukan hapus).
-- Perhitungan saldo agregat dari transaksi aktif — tidak disimpan sebagai kolom, pengeluaran tidak boleh membuat saldo negatif.
-- Dokumentasi kegiatan: CRUD kegiatan, upload foto/dokumen, relasi ke transaksi.
-- Dashboard: statistik, grafik pemasukan vs pengeluaran (Chart.js), riwayat transaksi terbaru.
-- Laporan keuangan: filter periode/kategori, cetak, export PDF dan Excel.
-- Manajemen pengguna (admin) dan activity log.
+### Tersedia dalam integrasi awal (2026-11-23)
+
+- Login/logout untuk role **Admin** dan **Bendahara** (nilai database: `admin` / `user`), termasuk penolakan akun nonaktif.
+- Middleware role untuk halaman anggota, kategori, dan manajemen pengguna admin.
+- CRUD anggota dengan pencarian, filter status, pagination, dan penonaktifan anggota yang sudah memiliki transaksi.
+- CRUD kategori pemasukan/pengeluaran dengan perlindungan penghapusan jika sudah dipakai transaksi.
+- Manajemen akun admin/bendahara: tambah, ubah role/status, reset password, dan nonaktifkan akun.
+- Activity log untuk login dan perubahan data auth/master.
+
+Fitur-fitur di atas sudah terhubung ke route dan halaman Blade. Skenario PHPUnit untuk modul ini belum dijalankan; validasi saat ini masih berada di controller.
+
+### Dalam pengembangan
+
+- Pemasukan/pengeluaran, upload bukti, pembatalan transaksi, dan perhitungan saldo.
+- Dokumentasi kegiatan, dashboard, laporan, serta export PDF/Excel.
 
 Aturan bisnis lengkap ada di [docs/PRD.md](docs/PRD.md).
 
@@ -81,7 +87,7 @@ npm run dev                        # Vite dev server (saat mengembangkan UI)
 ```
 app/
 ├── Http/Controllers/      # controller per modul
-├── Http/Requests/         # validasi Form Request
+├── Http/Requests/         # Form Request (belum dibuat; validasi fase 5–6 masih inline)
 ├── Http/Middleware/       # middleware role
 ├── Models/                # 8 model Eloquent + relasi
 └── Services/              # BalanceService, TransactionNumberService
@@ -89,7 +95,7 @@ database/
 ├── migrations/            # 8 migration
 ├── factories/             # 8 factory
 └── seeders/               # UsersSeeder, CategoriesSeeder, DemoSeeder
-resources/views/           # Blade: layouts, components, halaman per modul
+resources/views/           # Blade: login, layout, anggota, kategori, pengguna
 routes/web.php             # seluruh route web
 docs/                      # dokumentasi proyek
 ```
@@ -107,7 +113,7 @@ docs/                      # dokumentasi proyek
 
 ## Status Proyek
 
-Fase 1–4 selesai (analisis, desain, setup, database); Fase 10 testing berjalan. Progres terkini selalu diperbarui di [docs/ROADMAP.md](docs/ROADMAP.md).
+Per 2026-11-23, Fase 1–4 selesai; implementasi awal Fase 5–6 tersedia dan masih menunggu pengujian. Fase 10 tetap berjalan; regresi untuk modul auth/master data belum dilakukan. Progres terkini selalu diperbarui di [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Tim
 

@@ -8,13 +8,13 @@
 ### Authentication (Anggota 2)
 | ID | Skenario | Harapan |
 |---|---|---|
-| T-A01 | Login email+password benar (admin) | Redirect ke dashboard, session aktif |
-| T-A02 | Login benar (bendahara/user) | Redirect ke dashboard |
+| T-A01 | Login email+password benar (admin) | Redirect ke daftar anggota sementara (dashboard belum tersedia), session aktif |
+| T-A02 | Login benar (bendahara/user) | Redirect ke daftar anggota sementara |
 | T-A03 | Password salah | Kembali ke login + error "kredensial salah" |
-| T-A04 | Email tidak terdaftar | Error validasi |
+| T-A04 | Email tidak terdaftar | Login ditolak dengan pesan umum tanpa mengungkap status akun |
 | T-A05 | Akun `is_active = false` | Ditolak dengan pesan akun nonaktif |
 | T-A06 | Akses halaman admin sebagai bendahara | 403 / redirect |
-| T-A07 | Akses dashboard tanpa login | Redirect ke /login |
+| T-A07 | Akses `/members` tanpa login | Redirect ke /login |
 | T-A08 | Logout | Session hilang, redirect login |
 
 ### Anggota (Anggota 2)
@@ -23,7 +23,7 @@
 | T-M01 | Tambah anggota valid | Tersimpan, muncul di list + toast |
 | T-M02 | NIM duplikat | Error validasi "NIM sudah dipakai" |
 | T-M03 | Edit anggota | Data terubah |
-| T-M04 | Nonaktifkan anggota | status = inactive, tidak hilang dari DB |
+| T-M04 | Hapus anggota yang sudah memiliki transaksi | status berubah menjadi inactive; data tetap di DB |
 | T-M05 | Cari + filter status + pagination | Hasil sesuai |
 
 ### Kategori (Anggota 2)
@@ -33,6 +33,15 @@
 | T-K02 | Nama+type duplikat | Error validasi |
 | T-K03 | Hapus kategori belum dipakai | Berhasil |
 | T-K04 | Hapus kategori yang dipakai transaksi | Ditolak + pesan |
+
+### Manajemen Pengguna (Anggota 2)
+| ID | Skenario | Harapan |
+|---|---|---|
+| T-U01 | Admin menambah pengguna dengan data valid | Pengguna tersimpan dan tampil di daftar |
+| T-U02 | Admin mengubah role/status pengguna | Perubahan tersimpan sesuai nilai `admin`/`user` dan aktif/nonaktif |
+| T-U03 | Admin mengisi kata sandi baru | Kata sandi tersimpan dalam bentuk hash dan dapat dipakai login |
+| T-U04 | Admin mencoba menurunkan role atau menonaktifkan akunnya sendiri | Perubahan ditolak |
+| T-U05 | Bendahara membuka halaman `/users` | Akses ditolak (403) |
 
 ### Transaksi (Anggota 3)
 | ID | Skenario | Harapan |
@@ -85,5 +94,6 @@ vendor\bin\phpunit
 | 2026-11-17 | Security session | ✅ REVIEW OK | driver database, http_only=true, same_site=lax — aman untuk lokal/bootcamp |
 | 2026-11-17 | Performance index | ✅ REVIEW OK | SHOW INDEX transactions: 9 index terpasang (PK, unique nomor, 4 FK, type+date, date, status) |
 | 2026-11-17 | Regresi penuh | ✅ LULUS | `php artisan test` → 14 tests, 28 assertions, 0 failure |
+| 2026-11-23 | Pemeriksaan integrasi awal | ✅ LULUS | `php -l` pada PHP yang diubah, `php artisan route:list` (23 route), `php artisan view:cache`, Pint, dan `git diff --check`; PHPUnit tidak dijalankan |
 
-**Status sementara (Anggota 1, Fase 10 berjalan):** test yang menunggu fase lain — T-A01–T-A08 (Fase 5 auth), T-T01–T-T09 end-to-end (Fase 7), T-M/T-K/T-G/T-L (Fase 6–9).
+**Status sementara:** implementasi awal Fase 5–6 tersedia, tetapi skenario T-A01–T-A08, T-M01–T-M05, T-K01–T-K04, dan T-U01–T-U05 belum dijalankan. T-T01–T-T09 end-to-end dan T-G/T-L tetap menunggu modul Anggota 3–4.

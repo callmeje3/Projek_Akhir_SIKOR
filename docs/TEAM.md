@@ -56,7 +56,7 @@ Akun demo: `admin@sikor.test` / `admin123` — `bendahara@sikor.test` / `bendaha
 | File | Anggota | Peran | Fase | Status |
 |---|---|---|---|---|
 | [TASKS-ANGGOTA-1.md](TASKS-ANGGOTA-1.md) | Anggota 1 | Backend & Database | 3, 4, 10 | ✅ Fase 3–4 selesai; 🔄 Fase 10 (60%) |
-| [TASKS-ANGGOTA-2.md](TASKS-ANGGOTA-2.md) | Anggota 2 | Auth & Master Data | 5, 6 | ⬜ Belum |
+| [TASKS-ANGGOTA-2.md](TASKS-ANGGOTA-2.md) | Anggota 2 | Auth & Master Data | 5, 6 | 🔄 Implementasi awal; pengujian pending |
 | [TASKS-ANGGOTA-3.md](TASKS-ANGGOTA-3.md) | Anggota 3 | Financial Transaction | 7 | ⬜ Belum |
 | [TASKS-ANGGOTA-4.md](TASKS-ANGGOTA-4.md) | Anggota 4 | Frontend & Reporting | 8, 9, 11 | ⬜ Belum |
 
