@@ -1,10 +1,10 @@
 # Tugas Anggota 3 — Financial Transaction
 
 > Update status checklist ini setiap selesai satu tugas. Referensi umum: docs/TEAM.md, docs/ROADMAP.md, docs/DATABASE.md, docs/PRD.md (aturan bisnis no.1–11), docs/TESTING.md.
-> Mulai setelah Fase 5 (auth) dan Fase 6 (kategori) selesai.
+> Prasyarat terpenuhi per 2026-11-23: Fase 5 (auth) dan Fase 6 (master data/kategori) selesai dan test regresinya lulus. Anggota 3 dapat mulai Fase 7.
 
 ## Ringkasan Peran
-- Fase 7 — Financial Transactions (⬜ belum mulai)
+- Fase 7 — Financial Transactions (⬜ siap dimulai; belum dikerjakan)
 - Modul: CRUD pemasukan, CRUD pengeluaran, perhitungan saldo, bukti transaksi, pembatalan, riwayat
 
 ## Fase 7 — Financial Transactions ⬜

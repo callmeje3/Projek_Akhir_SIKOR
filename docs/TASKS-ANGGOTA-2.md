@@ -3,67 +3,75 @@
 > Update status checklist ini setiap selesai satu tugas. Referensi umum: docs/TEAM.md, docs/ROADMAP.md (termasuk Rencana Route), docs/PRD.md (role & aturan), docs/TESTING.md.
 
 ## Ringkasan Peran
-- Fase 5 (Authentication) dan Fase 6 (Master Data) — keduanya belum mulai
+- Fase 5 (Authentication) dan Fase 6 (Master Data) — ✅ selesai dan teruji per 2026-11-23
 - Modul: login/logout, middleware role, CRUD anggota, CRUD kategori, manajemen pengguna
 
-## Fase 5 — Authentication ⬜ (mulai dulu — fase paling awal untukmu)
+## Fase 5 — Authentication ✅ (selesai 2026-11-23)
 
 ### Halaman & Controller
-- [ ] `resources/views/auth/login.blade.php` — form email+password, pesan error, desain sesuai docs/DESIGN.md
-- [ ] `app/Http/Controllers/AuthController.php` — showLoginForm, login, logout
-- [ ] Validasi login di Form Request (`app/Http/Requests/LoginRequest.php`)
-- [ ] Cek `is_active` saat login: akun nonaktif ditolak dengan pesan
-- [ ] Redirect: guest → login, sudah login → dashboard
-- [ ] Logout: POST (bukan GET), invalidate session + regenerate token
+- [x] `resources/views/auth/login.blade.php` — form email+password dan pesan error
+- [x] `app/Http/Controllers/AuthController.php` — showLogin, login, logout
+- [x] Validasi login di Form Request (`app/Http/Requests/LoginRequest.php`)
+- [x] Cek `is_active` saat login: akun nonaktif ditolak dengan pesan
+- [x] Redirect guest ke login; setelah login ke `/dashboard` (route dashboard sementara mengarah ke daftar anggota)
+- [x] Logout memakai POST, invalidate session, dan regenerate token
 
 ### Activity Log (kerja sama struktur dari Anggota 1)
-- [ ] Catat login sukses: action `login`, module `auth`, ip_address
-- [ ] Catat login gagal: user_id null, action `login_failed`
+- [x] Catat login sukses: action `login`, module `auth`, ip_address
+- [x] Catat login gagal: user_id null, action `login_failed`
 
 ### Middleware & Proteksi Route
-- [ ] `app/Http/Middleware/RoleMiddleware.php` — tolak role yang tidak sesuai (403)
-- [ ] Daftarkan alias `role` di `bootstrap/app.php` (Laravel 13: middleware alias via `->withMiddleware()`)
-- [ ] Grup route: publik (login), `auth` (semua modul), `role:admin` (pengguna & log aktivitas)
+- [x] `app/Http/Middleware/RoleMiddleware.php` — tolak role yang tidak sesuai (403) dan keluarkan akun nonaktif
+- [x] Daftarkan alias `role` di `bootstrap/app.php` (Laravel 13: middleware alias via `->withMiddleware()`)
+- [x] Grup route publik, route anggota/kategori untuk role aktif, dan route pengguna khusus `role:admin`; halaman log aktivitas khusus admin tersedia
 
 ### Error State
-- [ ] Halaman 403 & 404 sederhana (resources/views/errors/*)
+- [x] Halaman 403 & 404 sederhana (`resources/views/errors/*`)
 
 ### Pengujian (docs/TESTING.md)
-- [ ] T-A01 login admin sukses
-- [ ] T-A02 login bendahara sukses
-- [ ] T-A03 password salah → error kredensial
-- [ ] T-A04 email tidak terdaftar → error validasi
-- [ ] T-A05 akun nonaktif → ditolak
-- [ ] T-A06 bendahara akses halaman admin → 403
-- [ ] T-A07 akses dashboard tanpa login → redirect login
-- [ ] T-A08 logout → session hilang
+- [x] T-A01 login admin sukses
+- [x] T-A02 login bendahara sukses
+- [x] T-A03 password salah → error kredensial
+- [x] T-A04 email tidak terdaftar → login ditolak dengan pesan umum
+- [x] T-A05 akun nonaktif → ditolak
+- [x] T-A06 bendahara akses halaman admin → 403
+- [x] T-A07 akses halaman terproteksi tanpa login → redirect login
+- [x] T-A08 logout → session hilang
 
 **Branch:** `feature/authentication` (buat dari `develop`)
-**Bukti uji:** skenario T-A01–T-A08 lulus + link commit di docs/ROADMAP.md (Riwayat Progres)
+**Bukti uji:** skenario auth tercakup dalam test fitur; suite fase 5–6 lulus 31/31 (112 assertions). Hasil tercatat di `docs/TESTING.md` dan `docs/ROADMAP.md`.
 
-## Fase 6 — Master Data ⬜ (setelah Fase 5 selesai)
+## Fase 6 — Master Data ✅ (selesai 2026-11-23)
 
 ### CRUD Anggota
-- [ ] `app/Http/Controllers/MemberController.php` — resource penuh
-- [ ] `app/Http/Requests/StoreMemberRequest.php` + `UpdateMemberRequest.php` (NIM unique, format telepon)
-- [ ] View: index (cari + filter status + pagination), create, edit, show
-- [ ] Hapus/nonaktif: anggota yang punya transaksi → nonaktifkan (status inactive), bukan delete
+- [x] `app/Http/Controllers/MemberController.php` — resource CRUD anggota
+- [x] `app/Http/Requests/StoreMemberRequest.php` + `UpdateMemberRequest.php` (NIM unique, format telepon)
+- [x] View: index (cari + filter status + pagination), create, edit, show
+- [x] Hapus/nonaktif: anggota yang punya transaksi → nonaktifkan (status inactive), bukan delete
 
 ### CRUD Kategori
-- [ ] `app/Http/Controllers/CategoryController.php`
-- [ ] Form Request validasi: name + type unique, is_active
-- [ ] Proteksi hapus: kategori yang dipakai transaksi ditolak dengan pesan (T-K04)
+- [x] `app/Http/Controllers/CategoryController.php`
+- [x] Form Request validasi: name + type unique, is_active
+- [x] Proteksi hapus: kategori yang dipakai transaksi ditolak dengan pesan (T-K04)
 
 ### Manajemen Pengguna (khusus admin, middleware `role:admin`)
-- [ ] `app/Http/Controllers/UserController.php` — index, store, update, destroy (nonaktifkan)
-- [ ] Ubah role admin/user, aktif/nonaktif, reset password
-- [ ] Lindungi: admin tidak bisa menonaktifkan/menurunkan dirinya sendiri
+- [x] `app/Http/Controllers/UserController.php` — index, store, update, destroy (nonaktifkan)
+- [x] Ubah role admin/user, aktif/nonaktif, dan reset password
+- [x] Lindungi: admin tidak bisa menonaktifkan/menurunkan dirinya sendiri
 
 ### Activity Log
-- [ ] Catat perubahan anggota, kategori, dan pengguna (module member/category/user)
+- [x] Catat perubahan anggota, kategori, dan pengguna (module member/category/user)
 
 ### Pengujian
-- [ ] T-M01–T-M05 (anggota), T-K01–T-K04 (kategori)
+- [x] T-M01–T-M05 (anggota), T-K01–T-K04 (kategori)
+- [x] T-U01–T-U05 (manajemen pengguna)
+
+### Catatan Penyelesaian 2026-11-23
+- Berkas dari arsip disesuaikan dengan skema SIKOR: anggota memakai `full_name`, `nim`, `position`, `join_date`, dan `status`; jenis kategori memakai `income`/`expense`.
+- Validasi dipindahkan ke Form Request untuk login, anggota, kategori, dan pengguna.
+- Skenario auth/master data lulus 31/31 (112 assertions); regresi seluruh suite lulus 45/45 (141 assertions).
+- Halaman error 403/404 dan halaman log aktivitas admin tersedia. Dashboard statistik belum dibuat; route `/dashboard` sementara mengarah ke daftar anggota.
+- Fase 5–6 selesai; prasyarat Anggota 3 untuk memulai Fase 7 sudah terpenuhi.
 
 **Branch:** `feature/member-management`, `feature/category-management`, `feature/user-management`
 **File tanggung jawab:**
