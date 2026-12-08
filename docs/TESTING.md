@@ -49,7 +49,7 @@
 | T-T01 | Tambah pemasukan valid | Tersimpan, nomor `TRX-IN-...` |
 | T-T02 | Tambah pengeluaran valid | Tersimpan, nomor `TRX-EX-...` |
 | T-T03 | Nominal ≤ 0 | Error validasi |
-| T-K04 | Kategori expense dipakai untuk income | Error validasi (salah jenis) |
+| T-T04 | Kategori expense dipakai untuk income | Error validasi (salah jenis) |
 | T-T05 | Pengeluaran melebihi saldo | Ditolak "saldo tidak cukup" |
 | T-T06 | Edit transaksi | Data terubah + log `updated` tercatat |
 | T-T07 | Batal transaksi | status=cancelled, saldo kembali, log tercatat |
@@ -82,6 +82,9 @@
 php artisan test
 # atau
 vendor\bin\phpunit
+
+# jika PHP lokal menonaktifkan ekstensi SQLite:
+php -d extension=pdo_sqlite -d extension=sqlite3 vendor/bin/phpunit
 ```
 
 ## 3. Hasil Pengujian (diisi saat pengerjaan)
@@ -97,5 +100,15 @@ vendor\bin\phpunit
 | 2026-11-23 | Test fitur fase 5–6 | ✅ LULUS | 31 tests, 112 assertions: auth, anggota, kategori, pengguna, activity log, halaman error |
 | 2026-11-23 | Regresi penuh | ✅ LULUS | `php artisan test`: 45 tests, 141 assertions, 0 failure |
 | 2026-11-23 | Pemeriksaan kualitas | ✅ LULUS | Pint, `php artisan view:cache`, `php artisan route:list` (25 route), dan `git diff --check` |
+| 2026-12-08 | T-T01–T-T02 | ✅ LULUS | 2 test: nomor `TRX-IN`/`TRX-EX` otomatis, status active, relasi user, log `created` + activity log |
+| 2026-12-08 | T-T03–T-T04 | ✅ LULUS | Nominal 0/negatif dan kategori beda jenis ditolak; tidak ada transaksi tersimpan |
+| 2026-12-08 | T-T05 | ✅ LULUS | Pengeluaran melebihi saldo ditolak; pengeluaran tepat sebesar saldo diterima hingga saldo 0 |
+| 2026-12-08 | T-T06 | ✅ LULUS | Edit tersimpan, log `updated` menyimpan nominal lama/baru, activity log tercatat |
+| 2026-12-08 | T-T07 | ✅ LULUS | Status `cancelled`, `cancelled_at` terisi, saldo kembali, log + activity log tercatat |
+| 2026-12-08 | T-T08 | ✅ LULUS | Saldo hanya menghitung transaksi active; sama dengan query manual dan tampil di halaman index |
+| 2026-12-08 | T-T09 | ✅ LULUS | Bukti > 2 MB dan format txt ditolak; PDF valid tersimpan dan tampil di detail |
+| 2026-12-08 | Bukti & filter tambahan | ✅ LULUS | Ganti/hapus bukti, filter jenis/status/pencarian, guard jenis route, edit transaksi cancelled ditolak |
+| 2026-12-08 | Regresi penuh | ✅ LULUS | 62 tests, 237 assertions, 0 failure (PHPUnit dengan ekstensi `pdo_sqlite`/`sqlite3` eksplisit) |
+| 2026-12-08 | Pemeriksaan kualitas | ✅ LULUS | Pint, `php artisan view:cache`, `php artisan route:list` (41 route), dan `git diff --check` |
 
-**Status:** skenario auth/master data telah diuji dan lulus. T-T01–T-T09 menunggu implementasi Anggota 3; T-G/T-L menunggu modul Anggota 4. Regresi 45 test mencakup test foundation sebelumnya serta fitur fase 5–6.
+**Status:** skenario auth/master data dan transaksi (T-T01–T-T09) telah diuji dan lulus. Modul kegiatan (T-G) dan laporan (T-L) menunggu implementasi Anggota 4. Regresi 62 test mencakup test foundation, fitur fase 5–6, dan modul transaksi fase 7.

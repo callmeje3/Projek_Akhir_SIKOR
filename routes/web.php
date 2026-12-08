@@ -3,6 +3,8 @@
 use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ExpenseController;
+use App\Http\Controllers\IncomeController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -23,6 +25,26 @@ Route::middleware(['auth', 'role:admin,user'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::resource('members', MemberController::class);
     Route::resource('categories', CategoryController::class)->except(['show']);
+
+    Route::prefix('transactions')->group(function () {
+        Route::get('income', [IncomeController::class, 'index'])->name('income.index');
+        Route::get('income/create', [IncomeController::class, 'create'])->name('income.create');
+        Route::post('income', [IncomeController::class, 'store'])->name('income.store');
+        Route::get('income/{transaction}', [IncomeController::class, 'show'])->name('income.show');
+        Route::get('income/{transaction}/edit', [IncomeController::class, 'edit'])->name('income.edit');
+        Route::match(['put', 'patch'], 'income/{transaction}', [IncomeController::class, 'update'])->name('income.update');
+        Route::delete('income/{transaction}', [IncomeController::class, 'destroy'])->name('income.destroy');
+        Route::post('income/{transaction}/cancel', [IncomeController::class, 'cancel'])->name('income.cancel');
+
+        Route::get('expense', [ExpenseController::class, 'index'])->name('expense.index');
+        Route::get('expense/create', [ExpenseController::class, 'create'])->name('expense.create');
+        Route::post('expense', [ExpenseController::class, 'store'])->name('expense.store');
+        Route::get('expense/{transaction}', [ExpenseController::class, 'show'])->name('expense.show');
+        Route::get('expense/{transaction}/edit', [ExpenseController::class, 'edit'])->name('expense.edit');
+        Route::match(['put', 'patch'], 'expense/{transaction}', [ExpenseController::class, 'update'])->name('expense.update');
+        Route::delete('expense/{transaction}', [ExpenseController::class, 'destroy'])->name('expense.destroy');
+        Route::post('expense/{transaction}/cancel', [ExpenseController::class, 'cancel'])->name('expense.cancel');
+    });
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
