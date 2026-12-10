@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\ActivityController;
+use App\Http\Controllers\ActivityDocumentController;
 use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
@@ -25,6 +27,11 @@ Route::middleware(['auth', 'role:admin,user'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::resource('members', MemberController::class);
     Route::resource('categories', CategoryController::class)->except(['show']);
+    Route::resource('activities', ActivityController::class);
+    Route::post('activities/{activity}/documents', [ActivityDocumentController::class, 'store'])
+        ->name('activities.documents.store');
+    Route::delete('activities/{activity}/documents/{document}', [ActivityDocumentController::class, 'destroy'])
+        ->name('activities.documents.destroy');
 
     Route::prefix('transactions')->group(function () {
         Route::get('income', [IncomeController::class, 'index'])->name('income.index');
