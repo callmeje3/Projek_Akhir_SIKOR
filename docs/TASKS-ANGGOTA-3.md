@@ -7,7 +7,7 @@
 - Fase 7 — Financial Transactions (✅ selesai 2026-12-08)
 - Modul: CRUD pemasukan, CRUD pengeluaran, perhitungan saldo, bukti transaksi, pembatalan, riwayat
 
-## Fase 7 — Financial Transactions ✅
+## Fase 7 — Financial Transactions ✅  
 
 ### Controller & Service
 - [x] `app/Http/Controllers/IncomeController.php` — index (filter tanggal/kategori/cari), create, store, show, edit, update, destroy
