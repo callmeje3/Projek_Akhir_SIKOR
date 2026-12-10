@@ -112,10 +112,10 @@
 
             <div class="grid grid-cols-2 gap-3">
                 @foreach ([
-                    ['status' => 'planned', 'label' => 'Direncanakan', 'variant' => 'warning'],
-                    ['status' => 'ongoing', 'label' => 'Berlangsung', 'variant' => 'info'],
+                    ['status' => 'planned', 'label' => 'Direncanakan', 'variant' => 'info'],
+                    ['status' => 'ongoing', 'label' => 'Sedang Berlangsung', 'variant' => 'warning'],
                     ['status' => 'completed', 'label' => 'Selesai', 'variant' => 'success'],
-                    ['status' => 'cancelled', 'label' => 'Dibatalkan', 'variant' => 'neutral'],
+                    ['status' => 'cancelled', 'label' => 'Dibatalkan', 'variant' => 'danger'],
                 ] as $item)
                     <div class="rounded-xl border border-slate-100 bg-slate-50 p-3">
                         <x-badge :variant="$item['variant']" dot>{{ $item['label'] }}</x-badge>

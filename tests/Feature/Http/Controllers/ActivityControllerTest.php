@@ -55,6 +55,32 @@ class ActivityControllerTest extends TestCase
         $this->assertDatabaseCount('activities', 0);
     }
 
+    public function test_status_kegiatan_di_luar_pilihan_ditolak(): void
+    {
+        $user = User::factory()->bendahara()->create();
+
+        $this->actingAs($user)
+            ->post(route('activities.store'), $this->validData(['status' => 'archived']))
+            ->assertSessionHasErrors([
+                'status' => 'Status kegiatan tidak valid.',
+            ]);
+
+        $this->assertDatabaseCount('activities', 0);
+
+        $activity = Activity::factory()->for($user)->create(['status' => 'planned']);
+
+        $this->actingAs($user)
+            ->put(route('activities.update', $activity), $this->validData(['status' => 'archived']))
+            ->assertSessionHasErrors([
+                'status' => 'Status kegiatan tidak valid.',
+            ]);
+
+        $this->assertDatabaseHas('activities', [
+            'id' => $activity->id,
+            'status' => 'planned',
+        ]);
+    }
+
     public function test_kegiatan_dapat_diubah_dan_mencatat_activity_log(): void
     {
         $user = User::factory()->bendahara()->create();
@@ -76,6 +102,50 @@ class ActivityControllerTest extends TestCase
             'module' => 'activity',
             'action' => 'updated',
         ]);
+    }
+
+    public function test_keempat_status_kegiatan_dapat_disimpan(): void
+    {
+        $user = User::factory()->bendahara()->create();
+        $statuses = ['planned', 'ongoing', 'completed', 'cancelled'];
+
+        foreach ($statuses as $status) {
+            $this->actingAs($user)
+                ->post(route('activities.store'), $this->validData([
+                    'name' => 'Kegiatan '.$status,
+                    'status' => $status,
+                ]))
+                ->assertRedirect();
+        }
+
+        $this->assertDatabaseCount('activities', 4);
+
+        foreach ($statuses as $status) {
+            $this->assertDatabaseHas('activities', [
+                'name' => 'Kegiatan '.$status,
+                'status' => $status,
+            ]);
+        }
+    }
+
+    public function test_status_kegiatan_dapat_diedit_ke_setiap_status(): void
+    {
+        $user = User::factory()->bendahara()->create();
+        $activity = Activity::factory()->for($user)->create(['status' => 'planned']);
+
+        foreach (['planned', 'ongoing', 'completed', 'cancelled'] as $status) {
+            $this->actingAs($user)
+                ->put(route('activities.update', $activity), $this->validData([
+                    'name' => $activity->name,
+                    'status' => $status,
+                ]))
+                ->assertRedirect(route('activities.show', $activity));
+
+            $this->assertDatabaseHas('activities', [
+                'id' => $activity->id,
+                'status' => $status,
+            ]);
+        }
     }
 
     public function test_t_g02_upload_foto_dan_dokumen_tersimpan_di_storage_dan_tabel(): void
@@ -311,6 +381,50 @@ class ActivityControllerTest extends TestCase
             ->assertOk()
             ->assertSee('Lomba Debat Mahasiswa')
             ->assertDontSee('Seminar Literasi Digital');
+    }
+
+    public function test_label_dan_filter_status_kegiatan_mendukung_empat_status(): void
+    {
+        $user = User::factory()->bendahara()->create();
+        $activities = [
+            'planned' => ['name' => 'Agenda Alpha', 'label' => 'Direncanakan'],
+            'ongoing' => ['name' => 'Agenda Beta', 'label' => 'Sedang Berlangsung'],
+            'completed' => ['name' => 'Agenda Gamma', 'label' => 'Selesai'],
+            'cancelled' => ['name' => 'Agenda Delta', 'label' => 'Dibatalkan'],
+        ];
+
+        foreach ($activities as $status => $data) {
+            Activity::factory()->for($user)->create([
+                'name' => $data['name'],
+                'status' => $status,
+            ]);
+        }
+
+        foreach ($activities as $status => $data) {
+            $response = $this->actingAs($user)
+                ->get(route('activities.index', ['status' => $status]));
+
+            $response->assertOk()
+                ->assertSee($data['name'])
+                ->assertSee($data['label']);
+
+            foreach ($activities as $otherStatus => $otherData) {
+                if ($otherStatus !== $status) {
+                    $response->assertDontSee($otherData['name']);
+                }
+            }
+        }
+
+        $activity = Activity::query()->where('status', 'ongoing')->firstOrFail();
+
+        foreach ($activities as $status => $data) {
+            $activity->update(['status' => $status]);
+
+            $this->actingAs($user)
+                ->get(route('activities.show', $activity))
+                ->assertOk()
+                ->assertSee($data['label']);
+        }
     }
 
     public function test_halaman_kegiatan_dapat_dibuka_dan_guest_ditolak(): void

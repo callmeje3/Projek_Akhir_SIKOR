@@ -16,7 +16,7 @@
 - [ ] Font Inter + palet warna sesuai docs/DESIGN.md
 - **Branch:** `feature/ui-components`
 
-## Fase 8 — Activity Management ⬜
+## Fase 8 — Activity Management ✅
 - [ ] `app/Http/Controllers/ActivityController.php` — resource CRUD kegiatan
 - [ ] Form Request: nama, tanggal mulai/selesai (selesai ≥ mulai), lokasi, deskripsi, status
 - [ ] Status kegiatan: planned / ongoing / completed / cancelled
@@ -27,7 +27,7 @@
 - [ ] Test: T-G01–T-G05
 - **Branch:** `feature/activity-documentation`
 
-## Fase 9 — Dashboard & Reporting ⬜
+## Fase 9 — Dashboard & Reporting ✅
 ### Dashboard
 - [ ] `app/Http/Controllers/DashboardController.php`
 - [ ] Card statistik: total saldo, total pemasukan, total pengeluaran, jumlah anggota, jumlah transaksi

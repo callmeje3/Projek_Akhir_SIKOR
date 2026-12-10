@@ -3,7 +3,7 @@
 @php
     $statuses = [
         'planned' => ['label' => 'Direncanakan', 'variant' => 'info'],
-        'ongoing' => ['label' => 'Berlangsung', 'variant' => 'warning'],
+        'ongoing' => ['label' => 'Sedang Berlangsung', 'variant' => 'warning'],
         'completed' => ['label' => 'Selesai', 'variant' => 'success'],
         'cancelled' => ['label' => 'Dibatalkan', 'variant' => 'danger'],
     ];

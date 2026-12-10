@@ -18,7 +18,7 @@
 
             <x-select name="status" label="Status" placeholder="Semua status">
                 <option value="planned" @selected($status === 'planned')>Direncanakan</option>
-                <option value="ongoing" @selected($status === 'ongoing')>Berlangsung</option>
+                <option value="ongoing" @selected($status === 'ongoing')>Sedang Berlangsung</option>
                 <option value="completed" @selected($status === 'completed')>Selesai</option>
                 <option value="cancelled" @selected($status === 'cancelled')>Dibatalkan</option>
             </x-select>

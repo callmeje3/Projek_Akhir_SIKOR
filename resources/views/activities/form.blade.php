@@ -59,7 +59,7 @@
 
                 <x-select name="status" label="Status" required>
                     <option value="planned" @selected(old('status', $activity->status) === 'planned')>Direncanakan</option>
-                    <option value="ongoing" @selected(old('status', $activity->status) === 'ongoing')>Berlangsung</option>
+                    <option value="ongoing" @selected(old('status', $activity->status) === 'ongoing')>Sedang Berlangsung</option>
                     <option value="completed" @selected(old('status', $activity->status) === 'completed')>Selesai</option>
                     <option value="cancelled" @selected(old('status', $activity->status) === 'cancelled')>Dibatalkan</option>
                 </x-select>
