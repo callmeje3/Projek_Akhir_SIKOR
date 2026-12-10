@@ -73,6 +73,6 @@
             </div>
         </div>
 
-        <p class="mt-3 text-[11px] leading-relaxed text-slate-500">Sistem Informasi Kas Organisasi Mahasiswa</p>
+        <p class="mt-3 text-[11px] leading-relaxed text-white">Developed by SIKOR team</p>
     </div>
 </aside>

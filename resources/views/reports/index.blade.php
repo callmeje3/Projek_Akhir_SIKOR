@@ -201,9 +201,4 @@
             </div>
         @endif
     </x-card>
-
-    <p class="mt-3 text-xs text-slate-500">
-        Saldo akhir dihitung dari saldo awal ditambah total pemasukan dikurangi total pengeluaran sesuai filter.
-        Transaksi berstatus dibatalkan tidak dihitung pada laporan ini.
-    </p>
 @endsection

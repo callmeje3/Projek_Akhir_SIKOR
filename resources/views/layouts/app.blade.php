@@ -32,28 +32,35 @@
                 </main>
 
                 <footer class="border-t border-slate-200 bg-white px-4 py-4 text-center text-xs text-slate-400 sm:px-6">
-                    SIKOR · Sistem Informasi Kas Organisasi Mahasiswa
+                    SIKOR TEAM &copy; {{ date('Y') }}.
+                    <b class="font-semibold text-slate-500">Difak juhaidi, Ermawati, Gusmila Azzhara, Habibi</b>
                 </footer>
             </div>
         </div>
 
         <div data-sidebar-overlay class="fixed inset-0 z-30 hidden bg-slate-900/50 backdrop-blur-sm lg:hidden"></div>
     @else
-        <main class="flex min-h-screen items-center justify-center px-4 py-10">
-            <div class="w-full max-w-md">
-                <a href="{{ route('login') }}" class="mb-6 flex items-center justify-center gap-3 no-underline hover:no-underline">
-                    <span class="grid h-11 w-11 place-items-center rounded-2xl bg-blue-600 text-sm font-extrabold text-white">SI</span>
-                    <span class="text-2xl font-extrabold tracking-[0.18em] text-slate-900">SIKOR</span>
-                </a>
+        <div class="flex min-h-screen flex-col">
+            <main class="flex flex-1 items-center justify-center px-4 py-10">
+                <div class="w-full max-w-md">
+                    <a href="{{ route('login') }}" class="mb-6 flex items-center justify-center gap-3 no-underline hover:no-underline">
+                        <span class="grid h-11 w-11 place-items-center rounded-2xl bg-blue-600 text-sm font-extrabold text-white">SI</span>
+                        <span class="text-2xl font-extrabold tracking-[0.18em] text-slate-900">SIKOR</span>
+                    </a>
 
-                @include('layouts.messages')
-                @yield('content')
+                    @include('layouts.messages')
+                    @yield('content')
+                </div>
+            </main>
 
-                <p class="mt-6 text-center text-xs text-slate-400">
-                    Sistem Informasi Kas Organisasi Mahasiswa
+            <footer class="relative border-t border-slate-200/80 bg-white/80 px-4 py-5 text-center backdrop-blur sm:px-6">
+                <span class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-500/50 to-transparent"></span>
+                <p class="text-xs text-slate-400">
+                    SIKOR TEAM &copy; {{ date('Y') }}.
+                    <span class="font-semibold text-slate-500">Difak juhaidi, Ermawati, Gusmila Azzhara, Habibi</span>
                 </p>
-            </div>
-        </main>
+            </footer>
+        </div>
     @endif
 
     @stack('scripts')
