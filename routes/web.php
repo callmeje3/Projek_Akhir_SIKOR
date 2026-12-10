@@ -5,9 +5,11 @@ use App\Http\Controllers\ActivityDocumentController;
 use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\IncomeController;
 use App\Http\Controllers\MemberController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,8 +25,16 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth', 'role:admin,user'])->group(function () {
-    Route::get('/dashboard', fn () => redirect()->route('members.index'))->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    Route::prefix('reports')->name('reports.')->group(function () {
+        Route::get('/', [ReportController::class, 'index'])->name('index');
+        Route::get('print', [ReportController::class, 'printReport'])->name('print');
+        Route::get('pdf', [ReportController::class, 'pdf'])->name('pdf');
+        Route::get('excel', [ReportController::class, 'excel'])->name('excel');
+    });
+
     Route::resource('members', MemberController::class);
     Route::resource('categories', CategoryController::class)->except(['show']);
     Route::resource('activities', ActivityController::class);

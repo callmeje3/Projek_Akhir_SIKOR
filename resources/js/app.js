@@ -121,3 +121,116 @@ document.querySelectorAll('form[data-loading]').forEach((form) => {
         }
     });
 });
+
+/*
+ * Grafik pemasukan vs pengeluaran pada dashboard.
+ * Chart.js dimuat terpisah agar tidak membebani halaman lain.
+ */
+const financeChartData = document.getElementById('finance-chart-data');
+const financeChartCanvas = document.querySelector('[data-finance-chart]');
+
+if (financeChartData && financeChartCanvas instanceof HTMLCanvasElement) {
+    const data = JSON.parse(financeChartData.textContent ?? '{}');
+
+    const compactNumber = (value) => {
+        if (value >= 1_000_000_000) {
+            return `${value / 1_000_000_000} M`;
+        }
+
+        if (value >= 1_000_000) {
+            return `${value / 1_000_000} jt`;
+        }
+
+        if (value >= 1_000) {
+            return `${value / 1_000} rb`;
+        }
+
+        return value;
+    };
+
+    const rupiah = new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        maximumFractionDigits: 0,
+    });
+
+    import('chart.js/auto')
+        .then(({ default: Chart }) => {
+            Chart.defaults.font.family = "'Inter', ui-sans-serif, system-ui, sans-serif";
+            Chart.defaults.color = '#64748b';
+
+            new Chart(financeChartCanvas, {
+                type: 'line',
+                data: {
+                    labels: data.labels,
+                    datasets: [
+                        {
+                            label: 'Pemasukan',
+                            data: data.income,
+                            borderColor: '#059669',
+                            backgroundColor: 'rgba(5, 150, 105, 0.12)',
+                            fill: true,
+                            tension: 0.35,
+                            borderWidth: 2,
+                            pointRadius: 2.5,
+                            pointHoverRadius: 5,
+                        },
+                        {
+                            label: 'Pengeluaran',
+                            data: data.expense,
+                            borderColor: '#dc2626',
+                            backgroundColor: 'rgba(220, 38, 38, 0.1)',
+                            fill: true,
+                            tension: 0.35,
+                            borderWidth: 2,
+                            pointRadius: 2.5,
+                            pointHoverRadius: 5,
+                        },
+                    ],
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                usePointStyle: true,
+                                boxWidth: 8,
+                                padding: 16,
+                            },
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => `${context.dataset.label}: ${rupiah.format(context.parsed.y)}`,
+                            },
+                        },
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false,
+                            },
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: compactNumber,
+                            },
+                            grid: {
+                                color: '#e2e8f0',
+                            },
+                        },
+                    },
+                },
+            });
+        })
+        .catch(() => {
+            financeChartCanvas.closest('[data-chart-wrapper]')?.classList.add('hidden');
+            document.querySelector('[data-chart-fallback]')?.classList.remove('hidden');
+        });
+}

@@ -40,6 +40,9 @@
         <x-sidebar-link :href="route('activities.index')" icon="activity" :active="request()->routeIs('activities.*')">
             Kegiatan
         </x-sidebar-link>
+        <x-sidebar-link :href="route('reports.index')" icon="report" :active="request()->routeIs('reports.*')">
+            Laporan
+        </x-sidebar-link>
         <x-sidebar-link :href="route('members.index')" icon="members" :active="request()->routeIs('members.*')">
             Anggota
         </x-sidebar-link>
