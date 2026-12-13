@@ -1,0 +1,420 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+    }
+
+    /*
+     * Keep native dialogs centered after Tailwind Preflight resets margins.
+     */
+    dialog {
+        margin: auto;
+    }
+
+    /*
+     * Compatibility layer for views owned by Anggota 1-3.
+     * These rules live in the base layer so Tailwind utility classes
+     * inside new Blade components always win.
+     */
+    a {
+        color: #2563eb;
+        text-decoration: none;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+    h1 {
+        margin: 0;
+        font-size: 26px;
+        color: #0f172a;
+    }
+
+    h2 {
+        margin: 0 0 14px;
+        font-size: 19px;
+        color: #0f172a;
+    }
+
+    label {
+        font-size: 13px;
+        font-weight: 650;
+        color: #334155;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        border: 1px solid #cbd5e1;
+        border-radius: 9px;
+        padding: 10px 12px;
+        color: #0f172a;
+        background: white;
+        font: inherit;
+    }
+
+    textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+        outline: 2px solid #bfdbfe;
+        border-color: #3b82f6;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th,
+    td {
+        padding: 12px 10px;
+        border-bottom: 1px solid #e2e8f0;
+        text-align: left;
+        vertical-align: middle;
+    }
+
+    th {
+        color: #64748b;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    td {
+        font-size: 14px;
+    }
+}
+
+@layer components {
+    .card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 1px 2px #0f172a0a;
+    }
+
+    .page-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+
+    .muted {
+        color: #64748b;
+    }
+
+    .filters,
+    .form-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: end;
+    }
+
+    .form-grid {
+        align-items: start;
+    }
+
+    .field {
+        display: grid;
+        gap: 6px;
+        margin-bottom: 16px;
+        min-width: 220px;
+        flex: 1;
+    }
+
+    .btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 13px;
+        border: 0;
+        border-radius: 9px;
+        background: #2563eb;
+        color: white;
+        font: inherit;
+        font-weight: 650;
+        cursor: pointer;
+    }
+
+    .btn:hover {
+        background: #1d4ed8;
+        color: white;
+        text-decoration: none;
+    }
+
+    .btn.secondary {
+        background: #e2e8f0;
+        color: #1e293b;
+    }
+
+    .btn.danger {
+        background: #dc2626;
+    }
+
+    .btn.small {
+        padding: 7px 10px;
+        font-size: 13px;
+    }
+
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .actions form {
+        margin: 0;
+    }
+
+    .table-wrap {
+        overflow-x: auto;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 4px 9px;
+        border-radius: 999px;
+        background: #e2e8f0;
+        font-size: 12px;
+        font-weight: 650;
+    }
+
+    .badge.success {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .badge.warning {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .badge.blue {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+
+    .alert {
+        padding: 12px 15px;
+        border-radius: 10px;
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .alert.error {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .alert ul {
+        margin: 0;
+        padding-left: 20px;
+    }
+
+    .error-text {
+        color: #b91c1c;
+        font-size: 13px;
+    }
+
+    .pagination {
+        margin-top: 18px;
+    }
+
+    .details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 16px;
+    }
+
+    .details dt {
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    .details dd {
+        margin: 5px 0 0;
+        font-weight: 650;
+    }
+
+    .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+
+    .stat {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 18px 20px;
+        box-shadow: 0 1px 2px #0f172a0a;
+    }
+
+    .stat span {
+        display: block;
+        color: #64748b;
+        font-size: 13px;
+        font-weight: 650;
+    }
+
+    .stat strong {
+        display: block;
+        margin-top: 6px;
+        font-size: 26px;
+        color: #0f172a;
+    }
+
+    .stat small {
+        display: block;
+        margin-top: 6px;
+        color: #64748b;
+    }
+
+    .quick-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 14px;
+    }
+
+    .quick-link {
+        display: block;
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 16px 18px;
+        box-shadow: 0 1px 2px #0f172a0a;
+    }
+
+    .quick-link:hover {
+        border-color: #3b82f6;
+        text-decoration: none;
+    }
+
+    .quick-link strong {
+        display: block;
+        color: #0f172a;
+        margin-bottom: 4px;
+    }
+
+    .guest {
+        max-width: 460px;
+        margin: 9vh auto;
+        padding: 24px;
+    }
+
+    .guest .brand {
+        color: #0f172a;
+        padding: 0;
+        margin-bottom: 20px;
+    }
+
+    .guest .alert {
+        margin: 0 0 16px;
+    }
+
+    @media (max-width: 760px) {
+        .page-head {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .guest {
+            margin: 5vh 14px;
+        }
+    }
+}
+
+/*
+ * Login page polish.
+ * Existing 3D particle scene stays untouched; these are supporting layers.
+ */
+@layer components {
+    .login-aurora {
+        position: absolute;
+        pointer-events: none;
+        will-change: transform;
+        animation: login-aurora-drift 18s ease-in-out infinite alternate;
+    }
+
+    .login-aurora--late {
+        animation-duration: 24s;
+        animation-delay: -6s;
+    }
+
+    .login-grid {
+        background-image: radial-gradient(rgb(148 163 184 / 0.32) 1px, transparent 1px);
+        background-size: 26px 26px;
+        mask-image: radial-gradient(ellipse 76% 68% at 50% 45%, #000 6%, transparent 74%);
+        -webkit-mask-image: radial-gradient(ellipse 76% 68% at 50% 45%, #000 6%, transparent 74%);
+        opacity: 0.65;
+    }
+
+    .login-halo {
+        background: radial-gradient(ellipse 58% 52% at 50% 44%, rgb(255 255 255 / 0.55), transparent 72%);
+    }
+
+    .login-card {
+        animation: login-card-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+}
+
+@keyframes login-aurora-drift {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate3d(18px, -14px, 0) scale(1.06);
+    }
+
+    100% {
+        transform: translate3d(-10px, 16px, 0) scale(1.02);
+    }
+}
+
+@keyframes login-card-rise {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-aurora,
+    .login-card {
+        animation: none;
+    }
+}
