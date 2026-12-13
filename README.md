@@ -4,6 +4,8 @@ Aplikasi web untuk mengelola kas organisasi mahasiswa secara digital, transparan
 
 Proyek akhir bootcamp GCI — Laravel 13, Blade, Tailwind CSS 4, MySQL.
 
+Proyek ini dikembangkan oleh **Difak Juhaidi, Ermawati, Gusmila Azzahra, dan Habibi**.
+
 ## Fitur Utama
 
 ### Tersedia dalam integrasi awal (2026-11-23)
@@ -105,7 +107,7 @@ Per 2026-12-08, Fase 1–7 selesai dan teruji; Anggota 4 dapat mulai Fase 8. Fas
 
 | Anggota | Peran | Fase |
 |---|---|---|
-| Anggota 1 Difak Juhaidi | Backend & Database | 3, 4, 10 |
-| Anggota 2 Habibi | Auth & Master Data | 5, 6 |
-| Anggota 3 Gusmila | Financial Transaction | 7 |
-| Anggota 4 Erma wati| Frontend & Reporting | 8, 9, 11 |
+| Difak Juhaidi | Backend & Database | 3, 4, 10 |
+| Habibi | Auth & Master Data | 5, 6 |
+| Gusmila Azzahra | Financial Transaction | 7 |
+| Ermawati | Frontend & Reporting | 8, 9, 11 |
