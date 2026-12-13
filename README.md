@@ -22,8 +22,6 @@ Fitur-fitur di atas sudah terhubung ke route dan halaman Blade. Regresi penuh te
 
 - Dokumentasi kegiatan, dashboard, laporan, serta export PDF/Excel.
 
-Aturan bisnis lengkap ada di [docs/PRD.md](docs/PRD.md).
-
 ## Teknologi
 
 | Komponen | Versi / Keterangan |
@@ -97,23 +95,11 @@ database/
 └── seeders/               # UsersSeeder, CategoriesSeeder
 resources/views/           # Blade: login, layout, anggota, kategori, pengguna, activity log, error
 routes/web.php             # seluruh route web
-docs/                      # dokumentasi proyek
 ```
-
-## Dokumentasi
-
-| Dokumen | Isi |
-|---|---|
-| [docs/ROADMAP.md](docs/ROADMAP.md) | Status 12 fase, milestone, checklist penilaian, rencana route, riwayat progres |
-| [docs/PRD.md](docs/PRD.md) | Kebutuhan produk, role, aturan bisnis, acceptance criteria |
-| [docs/DATABASE.md](docs/DATABASE.md) | ERD, struktur tabel, relasi, seeder |
-| [docs/DESIGN.md](docs/DESIGN.md) | Design tokens, layout, komponen Blade, checklist UI |
-| [docs/TESTING.md](docs/TESTING.md) | Skenario uji (T-A01 dst) dan hasil pengujian |
-| [docs/TEAM.md](docs/TEAM.md) | Onboarding, alur git, pembagian tugas tim |
 
 ## Status Proyek
 
-Per 2026-12-08, Fase 1–7 selesai dan teruji; Anggota 4 dapat mulai Fase 8. Fase 10 tetap berjalan: regresi penuh terakhir lulus 79/79 test (308 assertions). Progres terkini selalu diperbarui di [docs/ROADMAP.md](docs/ROADMAP.md).
+Per 2026-12-08, Fase 1–7 selesai dan teruji; Anggota 4 dapat mulai Fase 8. Fase 10 tetap berjalan: regresi penuh terakhir lulus 79/79 test (308 assertions).
 
 ## Tim
 
